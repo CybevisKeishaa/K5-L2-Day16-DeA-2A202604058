@@ -1,0 +1,152 @@
+{
+  "timestamp_utc": "2026-11-30T09:44:30.027537+00:00",
+  "runtime_seconds": 417.87,
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "ultralytics": "8.4.222",
+    "numpy": "2.1.3"
+  },
+  "dataset": {
+    "name": "COCO 2017 val2017",
+    "total_images": 5000,
+    "dev_images": 1000,
+    "pool_images": 4000,
+    "dev_failure_count": 127,
+    "pool_failure_count": 502
+  },
+  "dev_tuning": [
+    {
+      "tile_conf_thr": 0.25,
+      "dev_hits_at_50": 38,
+      "dev_precision_at_50": 0.76
+    },
+    {
+      "tile_conf_thr": 0.3,
+      "dev_hits_at_50": 37,
+      "dev_precision_at_50": 0.74
+    },
+    {
+      "tile_conf_thr": 0.35,
+      "dev_hits_at_50": 36,
+      "dev_precision_at_50": 0.72
+    },
+    {
+      "tile_conf_thr": 0.4,
+      "dev_hits_at_50": 36,
+      "dev_precision_at_50": 0.72
+    }
+  ],
+  "frozen_tile_conf_thr": 0.25,
+  "results": {
+    "k": 50,
+    "baseline_hits": 7,
+    "baseline_rate_pct": 14.0,
+    "proposed_hits": 45,
+    "proposed_rate_pct": 90.0,
+    "diff_percentage_points": 76.0,
+    "overlap_between_lists": 0,
+    "unique_selected_samples": 100
+  },
+  "examples": [
+    {
+      "type": "proposed_tp",
+      "rank": 6,
+      "image_id": 377723,
+      "sample_id": "coco-val-000000377723",
+      "file": "evidence/examples/proposed_tp_rank06_id000000377723.png",
+      "license": "Attribution License",
+      "flickr_url": "http://farm9.staticflickr.com/8354/8303563388_c0b3b1939a_z.jpg",
+      "missed_small_count": 2
+    },
+    {
+      "type": "proposed_tp",
+      "rank": 10,
+      "image_id": 364884,
+      "sample_id": "coco-val-000000364884",
+      "file": "evidence/examples/proposed_tp_rank10_id000000364884.png",
+      "license": "Attribution-ShareAlike License",
+      "flickr_url": "http://farm1.staticflickr.com/41/102170614_3fe1c91d13_z.jpg",
+      "missed_small_count": 11
+    },
+    {
+      "type": "proposed_fp",
+      "rank": 32,
+      "image_id": 572620,
+      "sample_id": "coco-val-000000572620",
+      "file": "evidence/examples/proposed_fp_rank32_id000000572620.png",
+      "license": "Attribution License",
+      "flickr_url": "http://farm7.staticflickr.com/6041/5915075988_a0ea460639_z.jpg",
+      "missed_small_count": 0
+    },
+    {
+      "type": "baseline_neg",
+      "rank": 5,
+      "image_id": 249025,
+      "sample_id": "coco-val-000000249025",
+      "file": "evidence/examples/baseline_neg_rank05_id000000249025.png",
+      "license": "Attribution-ShareAlike License",
+      "flickr_url": "http://farm1.staticflickr.com/37/83075908_0f36b4f984_z.jpg",
+      "missed_small_count": 0
+    }
+  ],
+  "proposed_false_positives": [
+    {
+      "rank": 1,
+      "image_id": 36494,
+      "sample_id": "coco-val-000000036494",
+      "score": 3.8878,
+      "num_gt_person": 13,
+      "has_crowd_person": true,
+      "near_small_missed_32_48px": 4,
+      "license_id": 2,
+      "share_allowed": false
+    },
+    {
+      "rank": 12,
+      "image_id": 163057,
+      "sample_id": "coco-val-000000163057",
+      "score": 2.4527,
+      "num_gt_person": 13,
+      "has_crowd_person": true,
+      "near_small_missed_32_48px": 2,
+      "license_id": 1,
+      "share_allowed": false
+    },
+    {
+      "rank": 26,
+      "image_id": 60886,
+      "sample_id": "coco-val-000000060886",
+      "score": 1.8272,
+      "num_gt_person": 13,
+      "has_crowd_person": true,
+      "near_small_missed_32_48px": 0,
+      "license_id": 3,
+      "share_allowed": false
+    },
+    {
+      "rank": 32,
+      "image_id": 572620,
+      "sample_id": "coco-val-000000572620",
+      "score": 1.7836,
+      "num_gt_person": 13,
+      "has_crowd_person": true,
+      "near_small_missed_32_48px": 0,
+      "license_id": 4,
+      "share_allowed": true
+    },
+    {
+      "rank": 37,
+      "image_id": 82812,
+      "sample_id": "coco-val-000000082812",
+      "score": 1.7052,
+      "num_gt_person": 11,
+      "has_crowd_person": false,
+      "near_small_missed_32_48px": 2,
+      "license_id": 1,
+      "share_allowed": false
+    }
+  ]
+}
