@@ -165,5 +165,8 @@ Trong 50 ảnh do `proposed` chọn, có **5 ca sai (`verified=false`)** ở cá
 
 ### Demo và đóng góp
 
-- **Thành viên thực hiện:** `2A202604058` (bài làm cá nhân trong khung nộp nhóm Day 16 · Đề A) — thiết kế giao thức thử nghiệm, tách tập `dev`/`pool` chống rò rỉ nhãn, triển khai pipeline `YOLOv8n` + SAHI 2×2 trên Kaggle GPU, kiểm quyền bản quyền 100 mẫu trong `data_manifest.csv`, tạo 4 ảnh minh họa hợp lệ và viết báo cáo phân tích lỗi.
-- **Bước demo:** Chạy trực tiếp hoặc xem log thực thi trên Kaggle Kernel (https://www.kaggle.com/code/keishaaaa/k5-l2-day-16-track-a-2a202604058), kiểm tra đối chiếu `evidence/selected.csv` với `submission.json` và giải thích trực tiếp ca sai `coco-val-000000572620` (ảnh hưởng của vùng đám đông `iscrowd=1` và hiện tượng cắt biên ô lưới 2×2).
+- **Phân công thành viên trong nhóm (3 thành viên):**
+  - **`2A202604058`:** Thiết kế giao thức thử nghiệm ([submission.json](submission.json)), triển khai pipeline `YOLOv8n` + SAHI-style 2×2 trên Kaggle GPU ([kaggle_kernel/day16_track_a_coco2017.py](kaggle_kernel/day16_track_a_coco2017.py)), chạy đối chứng `baseline` vs `proposed` và trình bày demo chạy lại.
+  - **`2A202603247`:** Chuẩn bị dữ liệu COCO 2017 `val2017`, thiết lập tách tập `dev`/`pool` (`seed=42`) chống rò rỉ nhãn, kiểm tra giấy phép Flickr từng ảnh, tính checksum SHA-256 và hoàn thiện [data_manifest.csv](data_manifest.csv).
+  - **`2A202604045`:** Đối chiếu xác minh Top-50 sau khi khóa danh sách ([evidence/selected.csv](evidence/selected.csv)), tổng hợp số liệu ([evidence/metrics_summary.json](evidence/metrics_summary.json)), chọn lọc 4 ảnh minh họa thuộc nhóm `share_allowed=yes` và viết phân tích 5 ca sai.
+- **Bước demo:** Chạy trực tiếp hoặc đối chiếu log thực thi trên Kaggle Kernel (https://www.kaggle.com/code/keishaaaa/k5-l2-day-16-track-a-2a202604058), kiểm tra sự khớp giữa [evidence/selected.csv](evidence/selected.csv), [data_manifest.csv](data_manifest.csv) và [submission.json](submission.json), sau đó giải thích trực tiếp ca sai `coco-val-000000572620` (ảnh hưởng của vùng đám đông `iscrowd=1` và hiện tượng cắt biên ô lưới 2×2).
