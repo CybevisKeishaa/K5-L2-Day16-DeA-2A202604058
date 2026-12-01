@@ -1,0 +1,17 @@
+rank,sample_id,n_flagged,main_reason,n_gt_not_small,n_other_class,n_inside_detected,n_no_gt,n_other,timeofday
+11,bdd-b3048201-d86d9cd8,3,inside_detected,0,0,2,1,0,daytime
+13,bdd-b5b17442-2f6d4b97,2,inside_detected,0,0,2,0,0,daytime
+16,bdd-c8c40f8e-36103452,2,gt_not_small,1,0,1,0,0,night
+17,bdd-b981e7e3-4ccaf6b5,2,no_gt,0,0,0,2,0,daytime
+24,bdd-b23493b1-3200de1c,1,gt_not_small,1,0,0,0,0,daytime
+27,bdd-c70e18ba-0a1b3743,1,gt_not_small,1,0,0,0,0,daytime
+31,bdd-b7ea55c1-8385ec70,1,inside_detected,0,0,1,0,0,daytime
+32,bdd-c2d921c8-2d2a2c9b,1,other_class,0,1,0,0,0,daytime
+34,bdd-c6406d76-bbf7229f,1,other_class,0,1,0,0,0,daytime
+35,bdd-c88aac1c-940c43af,1,other_class,0,1,0,0,0,daytime
+37,bdd-bd3bd3ab-c51f41b3,1,gt_not_small,1,0,0,0,0,daytime
+39,bdd-c0e90884-ab3e26af,1,no_gt,0,0,0,1,0,daytime
+40,bdd-b5dd20c5-4f784dcf,1,inside_detected,0,0,1,0,0,night
+42,bdd-b690989d-07e39c92,1,inside_detected,0,0,1,0,0,daytime
+44,bdd-bb8e2033-cfd64d62,1,other_class,0,1,0,0,0,daytime
+48,bdd-c4fb5145-f7056d01,1,inside_detected,0,0,1,0,0,night

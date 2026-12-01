@@ -1,0 +1,321 @@
+image,h,timeofday,weather,scene,occluded,truncated,missed,best_iou,found_tile,found_low_conf
+b1ca2e5d-84cf9134.jpg,23.259457999999995,night,clear,city street,True,False,True,0.0,False,False
+b1ca2e5d-84cf9134.jpg,23.259457999999995,night,clear,city street,True,False,True,0.0,False,False
+b1ca2e5d-84cf9134.jpg,22.035277000000008,night,clear,city street,True,False,True,0.0,False,False
+b1ca2e5d-84cf9134.jpg,13.466002000000003,night,clear,city street,True,False,True,0.0,False,False
+b1ca2e5d-84cf9134.jpg,26.93200399999995,night,clear,city street,True,False,True,0.0,False,False
+b1ca2e5d-84cf9134.jpg,17.138547999999957,night,clear,city street,True,False,True,0.0,False,False
+b1ceb32e-a106591d.jpg,29.719448,daytime,overcast,city street,True,False,True,0.0,False,False
+b1d9e136-9ab25cb3.jpg,16.867672999999968,daytime,undefined,city street,True,False,True,0.0,False,False
+b214d1e1-f248c616.jpg,26.682371999999987,night,clear,city street,False,False,True,0.0,False,False
+b215943a-10e44587.jpg,18.71631099999999,daytime,undefined,city street,True,False,True,0.0,False,False
+b215943a-10e44587.jpg,16.22080299999999,daytime,undefined,city street,True,False,True,0.0,False,False
+b251064f-e7a165fd.jpg,30.217615999999964,daytime,undefined,city street,True,False,True,0.0,True,False
+b251064f-e7a165fd.jpg,18.466322000000048,daytime,undefined,city street,True,False,True,0.0,False,False
+b284c0e8-85fbc42a.jpg,20.783507999999983,daytime,undefined,city street,True,False,True,0.0,False,False
+b284c0e8-85fbc42a.jpg,26.721655,daytime,undefined,city street,True,False,True,0.0,False,False
+b284c0e8-85fbc42a.jpg,29.690725999999984,daytime,undefined,city street,False,False,True,0.0,True,False
+b284c0e8-85fbc42a.jpg,26.721655,daytime,undefined,city street,False,False,True,0.0,False,False
+b284c0e8-85fbc42a.jpg,26.721654,daytime,undefined,city street,False,False,True,0.0,True,False
+b284c0e8-85fbc42a.jpg,25.237117000000012,daytime,undefined,city street,False,False,True,0.0,False,False
+b284c0e8-85fbc42a.jpg,25.237117000000012,daytime,undefined,city street,False,False,True,0.0,False,False
+b284c0e8-85fbc42a.jpg,31.175261999999975,daytime,undefined,city street,True,False,True,0.0,False,False
+b284c0e8-85fbc42a.jpg,29.690725999999984,daytime,undefined,city street,True,False,True,0.0,False,False
+b29273b2-339a1500.jpg,29.984557999999993,daytime,snowy,residential,False,False,True,0.0,False,False
+b2b74321-f6578001.jpg,20.55588899999998,dawn/dusk,overcast,residential,True,False,True,0.0,False,False
+b2c2f563-02143de0.jpg,26.68237099999999,daytime,undefined,city street,False,False,True,0.0,True,False
+b2c2f563-02143de0.jpg,28.588255000000004,daytime,undefined,city street,False,False,True,0.0,True,False
+b2c2f563-02143de0.jpg,19.05883700000001,daytime,undefined,city street,False,False,True,0.0,False,False
+b2c2f563-02143de0.jpg,20.96472,daytime,undefined,city street,False,False,True,0.0,False,False
+b2c2f563-02143de0.jpg,17.152952999999997,daytime,undefined,city street,True,False,True,0.0,False,False
+b2c2f563-02143de0.jpg,22.870603999999986,daytime,undefined,city street,True,False,True,0.0,False,False
+b2c2f563-02143de0.jpg,17.152952999999997,daytime,undefined,city street,True,False,True,0.0,False,False
+b2d8704e-66d10551.jpg,19.443028999999967,daytime,snowy,city street,True,False,True,0.0,False,False
+b2d8704e-66d10551.jpg,31.76852600000001,daytime,snowy,city street,False,False,True,0.0,False,False
+b2d8704e-66d10551.jpg,29.16454299999998,daytime,snowy,city street,False,False,True,0.0,False,False
+b2d8704e-66d10551.jpg,26.73416900000001,daytime,snowy,city street,True,False,True,0.04279172420501709,False,False
+b371dc0e-a5f4365f.jpg,18.671181999999988,daytime,undefined,city street,False,False,True,0.0,False,False
+b371dc0e-a5f4365f.jpg,27.457621999999958,daytime,undefined,city street,True,False,True,0.0,False,False
+b371dc0e-a5f4365f.jpg,24.162706000000014,daytime,undefined,city street,True,False,True,0.0,False,False
+b371dc0e-a5f4365f.jpg,21.966097999999988,daytime,undefined,city street,True,False,True,0.0,False,False
+b37cacf7-0d3ce003.jpg,29.938386000000037,daytime,undefined,city street,False,False,True,0.0,False,False
+b3ec8e38-41c64395.jpg,28.68748099999999,dawn/dusk,clear,highway,False,False,True,0.0,False,True
+b406dc5a-7a946e61.jpg,26.958416,daytime,snowy,city street,False,False,True,0.0,False,False
+b42fdaf1-0925c561.jpg,31.738767999999993,daytime,overcast,city street,False,False,True,0.0,False,False
+b4333743-072dae1e.jpg,10.489218000000022,daytime,undefined,city street,False,False,True,0.0,False,False
+b440d54c-5f5ff777.jpg,29.755113999999992,daytime,undefined,city street,True,False,True,0.0,False,False
+b440d54c-5f5ff777.jpg,11.020413000000019,daytime,undefined,city street,True,False,True,0.0,False,False
+b4626a3d-9361e0fd.jpg,20.273465000000044,night,clear,city street,True,False,True,0.0,False,False
+b4860efe-0056999a.jpg,16.890984000000003,daytime,undefined,city street,True,False,True,0.0,False,False
+b495e3ab-90180a0e.jpg,15.307092000000011,daytime,clear,city street,True,False,True,0.0,False,False
+b495e3ab-90180a0e.jpg,18.368511000000012,daytime,clear,city street,False,True,True,0.0,False,False
+b4aabd48-38c15aba.jpg,28.456107000000003,daytime,undefined,city street,True,False,True,0.0,True,False
+b4aabd48-38c15aba.jpg,14.976894999999985,daytime,undefined,city street,True,False,True,0.0,False,True
+b4aabd48-38c15aba.jpg,28.456106000000005,daytime,undefined,city street,True,False,True,0.0,False,False
+b4aabd48-38c15aba.jpg,20.967659999999995,daytime,undefined,city street,True,False,True,0.0,False,False
+b4b7133e-5672ca28.jpg,27.450589999999977,daytime,rainy,city street,False,False,True,0.0,False,False
+b51aa35f-90f3f3f8.jpg,23.173509000000024,daytime,partly cloudy,residential,False,False,True,0.0,False,False
+b5296e2a-fde16219.jpg,19.989704000000017,daytime,undefined,city street,True,False,True,0.0,False,False
+b57a6b0c-86b6e489.jpg,30.857155999999975,daytime,clear,city street,False,False,True,0.0,False,False
+b59413ff-5885b827.jpg,26.87558,daytime,snowy,city street,True,False,True,0.0,False,False
+b59413ff-9094612f.jpg,22.459573000000006,daytime,overcast,city street,True,False,True,0.03630395606160164,False,False
+b59413ff-9094612f.jpg,22.459573000000006,daytime,overcast,city street,True,False,True,0.0,False,False
+b59413ff-9094612f.jpg,19.964065000000005,daytime,overcast,city street,True,False,True,0.0,False,False
+b59413ff-9094612f.jpg,26.202834999999993,daytime,overcast,city street,True,False,True,0.0,False,False
+b59413ff-9094612f.jpg,27.450588999999994,daytime,overcast,city street,True,False,True,0.0,False,False
+b59413ff-9094612f.jpg,9.982033999999999,daytime,overcast,city street,True,False,True,0.0,False,False
+b5cd3939-44dd0c20.jpg,18.562486999999976,daytime,overcast,city street,True,False,True,0.003867511637508869,False,False
+b5cd3939-44dd0c20.jpg,23.624982000000045,daytime,overcast,city street,True,False,True,0.015867823734879494,False,False
+b5cd3939-44dd0c20.jpg,23.62498400000004,daytime,overcast,city street,True,False,True,0.017292149364948273,False,False
+b5cd3939-44dd0c20.jpg,18.562487000000033,daytime,overcast,city street,True,False,True,0.011083157733082771,False,False
+b5cd3939-44dd0c20.jpg,15.18748800000003,daytime,overcast,city street,True,False,True,0.0,False,False
+b5cd3939-44dd0c20.jpg,26.99998099999999,daytime,overcast,city street,True,False,True,0.0,False,False
+b6241b17-b82f1b25.jpg,21.93748499999998,daytime,partly cloudy,highway,False,False,True,0.0,False,False
+b6770025-c81ef5ed.jpg,22.499998000000005,daytime,overcast,city street,True,False,True,0.0,False,False
+b6770025-c81ef5ed.jpg,26.999997000000008,daytime,overcast,city street,True,False,True,0.0,True,False
+b6770025-c81ef5ed.jpg,31.49999600000001,daytime,overcast,city street,False,False,True,0.0,False,False
+b6770025-c81ef5ed.jpg,28.124997000000008,daytime,overcast,city street,False,False,True,0.0,False,False
+b6770025-c81ef5ed.jpg,23.624983999999984,daytime,overcast,city street,True,False,True,0.0,False,False
+b6770025-c81ef5ed.jpg,16.874989000000028,daytime,overcast,city street,True,False,True,0.0,False,False
+b6bec9b9-a964c43a.jpg,12.541937000000019,daytime,snowy,city street,True,False,True,0.0,False,False
+b6bec9b9-a964c43a.jpg,12.541936000000021,daytime,snowy,city street,True,False,True,0.0,False,False
+b6bec9b9-a964c43a.jpg,17.24516399999999,daytime,snowy,city street,False,False,True,0.0,False,False
+b6decb24-390c9ae7.jpg,17.13854600000002,daytime,partly cloudy,city street,True,False,True,0.0,False,False
+b6f4b139-d7311df5.jpg,31.46765099999999,daytime,rainy,city street,True,False,True,0.0,False,False
+b6f4b139-d7311df5.jpg,17.482028999999955,daytime,rainy,city street,True,False,True,0.0,False,False
+b6f4b139-d7311df5.jpg,26.202834999999993,daytime,rainy,city street,True,False,True,0.0,False,False
+b7301a4a-b25a846a.jpg,27.55103200000002,night,clear,city street,True,False,True,0.0,False,False
+b74f9c57-420c7d6e.jpg,29.365557000000024,night,clear,highway,True,False,True,0.0,False,False
+b75da19e-ce52c274.jpg,22.465348000000006,daytime,undefined,city street,False,False,True,0.0,False,False
+b769f2fa-12edf532.jpg,24.47483900000003,daytime,clear,highway,False,False,True,0.0,False,False
+b77d2f48-020ecd39.jpg,27.552764000000025,dawn/dusk,clear,city street,True,False,True,0.2935646176338196,False,False
+b780088d-0bf9e946.jpg,26.999982000000045,daytime,overcast,city street,True,False,True,0.0,False,False
+b78cb53c-14d14771.jpg,27.032650000000018,daytime,undefined,residential,False,False,True,0.0,False,False
+b78cb53c-14d14771.jpg,29.383312999999987,daytime,undefined,residential,False,False,True,0.0,False,False
+b7bb64a4-885f7346.jpg,27.77142299999997,daytime,snowy,residential,False,False,True,0.0,False,False
+b7bb64a4-885f7346.jpg,27.771424000000025,daytime,snowy,residential,True,False,True,0.0,False,False
+b82366c4-3fb8da58.jpg,26.721654,daytime,undefined,city street,False,False,True,0.0,False,False
+b832508c-8f2be0ee.jpg,23.142867000000024,night,clear,city street,False,False,True,0.0,False,False
+b832508c-8f2be0ee.jpg,25.346948999999995,night,clear,city street,False,False,True,0.0,False,False
+b832508c-8f2be0ee.jpg,26.448992999999973,night,clear,city street,False,False,True,0.0,False,False
+b832508c-8f2be0ee.jpg,27.551031999999964,night,clear,city street,False,False,True,0.0,False,False
+b832508c-8f2be0ee.jpg,26.448991000000035,night,clear,city street,False,False,True,0.0,False,False
+b85f5cc9-44db10f1.jpg,29.953796999999952,daytime,clear,city street,True,False,True,0.0,False,False
+b873b095-4530040c.jpg,27.771435999999994,dawn/dusk,overcast,city street,True,False,True,0.0,False,False
+b896b680-ce014e4d.jpg,19.899216999999993,daytime,clear,city street,True,False,True,0.0,False,False
+b8b03ee1-9444cbd8.jpg,15.449005999999997,dawn/dusk,clear,city street,True,False,True,0.0,False,False
+b8b3e840-06f018d3.jpg,27.450587999999982,daytime,overcast,city street,True,False,False,0.6865484118461609,True,True
+b8f2d63d-9a3923f7.jpg,18.812905999999998,daytime,rainy,city street,False,False,True,0.0,False,False
+b8f2d63d-9a3923f7.jpg,12.541937000000004,daytime,rainy,city street,False,False,True,0.0,False,False
+b8f2d63d-9a3923f7.jpg,14.109679,daytime,rainy,city street,False,False,True,0.0,False,False
+b8f65e48-96ce1959.jpg,25.675495000000012,daytime,undefined,city street,True,False,True,0.0,False,False
+b8f65e48-96ce1959.jpg,17.068386000000032,daytime,undefined,city street,True,False,True,0.0,False,False
+b8f65e48-96ce1959.jpg,18.865058000000033,daytime,undefined,city street,True,False,True,0.0,False,False
+b8f65e48-96ce1959.jpg,26.950085,daytime,undefined,city street,True,False,True,0.0,True,False
+b8f65e48-96ce1959.jpg,26.05174900000003,daytime,undefined,city street,False,False,True,0.0,True,True
+b953a340-298cb3fb.jpg,29.78710000000001,daytime,overcast,city street,True,False,True,0.0,False,False
+b9597719-4d141a98.jpg,28.69834199999997,daytime,clear,residential,True,False,True,0.0,False,False
+b9597719-4d141a98.jpg,27.45058899999998,daytime,clear,residential,True,False,True,0.00947598461061716,False,True
+b97f47c3-906ebdd5.jpg,21.556453999999974,daytime,clear,city street,True,False,True,0.0,False,False
+b9947c32-6074d84c.jpg,17.966724,daytime,clear,city street,True,False,True,0.0,False,False
+b9d34460-2c3b1ab3.jpg,21.49761699999999,daytime,rainy,highway,False,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,23.624983999999984,daytime,undefined,city street,True,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,13.499990999999966,daytime,undefined,city street,True,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,20.24998499999998,daytime,undefined,city street,True,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,15.187489999999968,daytime,undefined,city street,True,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,16.87498899999997,daytime,undefined,city street,True,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,27.28123199999999,daytime,undefined,city street,True,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,23.62498099999999,daytime,undefined,city street,True,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,28.687479999999994,daytime,undefined,city street,True,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,25.31248099999999,daytime,undefined,city street,True,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,26.99998099999999,daytime,undefined,city street,False,False,True,0.0,False,False
+ba65c274-e0f6a546.jpg,21.937483999999984,daytime,undefined,city street,True,False,True,0.0,False,False
+ba7efc39-e3e9eecf.jpg,31.97368499999999,night,snowy,city street,True,False,True,0.0,False,False
+ba9f6c98-c7216bf4.jpg,16.474587999999983,daytime,clear,residential,True,False,True,0.0,False,False
+ba9f6c98-c7216bf4.jpg,13.47920700000003,daytime,clear,residential,True,False,True,0.0,False,False
+bab45acf-4b4387fb.jpg,22.459570999999983,daytime,clear,city street,True,True,True,0.0,False,False
+bab45acf-4b4387fb.jpg,27.450589000000036,daytime,clear,city street,False,False,True,0.0,False,False
+bab97280-a3c6a37c.jpg,21.937484999999995,daytime,rainy,city street,False,False,True,0.0,False,False
+bbcf4d70-162ec709.jpg,25.261015999999984,daytime,undefined,residential,False,False,True,0.0,False,False
+bc197c3b-fc1e2d41.jpg,29.755115999999987,daytime,overcast,city street,True,False,True,0.00929020531475544,False,False
+bc197c3b-fc1e2d41.jpg,23.14286900000002,daytime,overcast,city street,True,False,True,0.12375279515981674,False,False
+bc197c3b-fc1e2d41.jpg,24.24490800000001,daytime,overcast,city street,True,False,True,0.0,False,False
+bc197c3b-fc1e2d41.jpg,27.551034000000016,daytime,overcast,city street,True,False,True,0.0,False,False
+bc197c3b-fc1e2d41.jpg,20.938785999999993,daytime,overcast,city street,True,False,True,0.0,False,False
+bc4fb79c-561bbfc5.jpg,18.362729,daytime,undefined,city street,True,False,True,0.0,False,False
+bc4fb79c-561bbfc5.jpg,17.138548000000014,daytime,undefined,city street,True,False,True,0.0,False,False
+bc692855-9a7e7c65.jpg,27.277215000000012,night,clear,city street,True,False,True,0.0,False,False
+bcbbfe2a-33e57bea.jpg,31.175261999999975,daytime,rainy,city street,True,False,True,0.0,False,False
+bcec9d23-1430d31c.jpg,27.639791000000002,daytime,undefined,city street,False,False,True,0.0,False,False
+bd95af88-2228e86b.jpg,24.955081000000007,daytime,overcast,residential,True,False,True,0.0,False,False
+bd989210-5855f1e4.jpg,29.719447000000002,night,rainy,city street,True,False,True,0.0,True,False
+be005230-7facbb3e.jpg,24.955081000000007,night,snowy,city street,True,False,True,0.0,False,False
+be005230-7facbb3e.jpg,19.964066000000003,night,snowy,city street,True,False,True,0.0,False,False
+be005230-7facbb3e.jpg,23.707326000000023,night,snowy,city street,True,False,True,0.0,False,False
+be0571c8-03dae021.jpg,17.46855800000003,daytime,clear,residential,False,False,True,0.0,False,False
+be0571c8-03dae021.jpg,13.725293999999963,daytime,clear,residential,False,False,True,0.0,False,False
+be144a33-80fe4232.jpg,31.17738700000001,night,clear,city street,False,False,True,0.0,False,False
+be3294d0-e1c119ea.jpg,31.915573999999992,daytime,undefined,city street,True,False,True,0.0,False,False
+be3294d0-e1c119ea.jpg,21.27704799999998,daytime,undefined,city street,True,False,True,0.0,False,False
+be3294d0-e1c119ea.jpg,21.27705000000003,daytime,undefined,city street,True,False,True,0.0,False,False
+be777044-7db298a4.jpg,26.721655,daytime,rainy,city street,True,False,True,0.0,False,False
+be777044-db29e596.jpg,21.93748500000001,daytime,undefined,city street,True,False,True,0.0,False,False
+be777044-db29e596.jpg,18.562487000000004,daytime,undefined,city street,True,False,True,0.0,False,False
+be777044-db29e596.jpg,23.624982999999986,daytime,undefined,city street,True,False,True,0.0,False,False
+be777044-db29e596.jpg,28.687479999999994,daytime,undefined,city street,True,False,True,0.0,False,False
+be777044-db29e596.jpg,15.187489999999997,daytime,undefined,city street,True,False,True,0.0,False,False
+bea4ac92-340863d9.jpg,27.639792,daytime,clear,residential,False,False,True,0.0,True,False
+bebc2a98-23f14ef2.jpg,26.999990000000025,daytime,snowy,city street,True,False,True,0.0,False,False
+bec6904e-816bf499.jpg,25.578958999999998,daytime,clear,city street,True,False,True,0.0,False,True
+bed4ed94-526eb41d.jpg,26.429002999999994,daytime,undefined,city street,True,False,True,0.0,False,False
+bf54973d-fa144605.jpg,17.468555000000038,daytime,undefined,city street,True,False,True,0.0,False,False
+bf54973d-fa144605.jpg,19.964062999999953,daytime,undefined,city street,True,False,True,0.0,False,False
+bf54973d-fa144605.jpg,31.193849999999998,daytime,undefined,city street,True,False,True,0.0,False,False
+bf54973d-fa144605.jpg,21.21181899999999,daytime,undefined,city street,True,False,True,0.0,False,False
+bf9881e4-ade54a94.jpg,28.20619300000004,daytime,undefined,city street,True,False,True,0.0,False,False
+bf9e3b67-7c3ff8f9.jpg,31.45148599999999,daytime,undefined,city street,True,False,True,0.0,False,False
+bf9e3b67-7c3ff8f9.jpg,30.604550000000017,daytime,undefined,city street,True,False,True,0.0,False,False
+bfe976fd-62a13503.jpg,22.33131899999995,daytime,partly cloudy,city street,True,False,True,0.0,False,False
+c0217f91-3ec314e4.jpg,21.93748499999998,daytime,rainy,city street,False,False,True,0.0,False,False
+c0217f91-3ec314e4.jpg,20.24998499999998,daytime,rainy,city street,False,False,True,0.0,False,False
+c06defbe-fff19cfc.jpg,28.456105999999977,night,clear,highway,True,False,True,0.0,False,False
+c09b6e1f-e23f6359.jpg,28.60781099999997,daytime,undefined,city street,True,False,True,0.01691405102610588,False,False
+c09b6e1f-e23f6359.jpg,21.95483200000001,daytime,undefined,city street,True,False,True,0.0,False,False
+c0bdd2df-c6e1aa24.jpg,22.726638000000037,daytime,clear,city street,False,False,True,0.0,False,False
+c0bdd2df-c6e1aa24.jpg,24.474842000000024,daytime,clear,city street,False,False,True,0.0,False,False
+c0c8ee02-431b9781.jpg,15.343328999999983,daytime,snowy,city street,False,False,True,0.0,False,False
+c0c8ee02-431b9781.jpg,19.94632899999999,daytime,snowy,city street,True,False,True,0.0,False,False
+c0c8efe2-cb74e696.jpg,19.469968999999992,daytime,undefined,city street,True,False,True,0.0,False,False
+c0c8efe2-cb74e696.jpg,16.47458899999998,daytime,undefined,city street,True,False,True,0.0,False,False
+c0c8efe2-cb74e696.jpg,16.47458900000001,daytime,undefined,city street,True,False,True,0.0,False,False
+c0e24bac-261d32aa.jpg,14.973048999999946,dawn/dusk,undefined,residential,True,False,True,0.0,False,False
+c0e24bac-261d32aa.jpg,24.955083000000002,dawn/dusk,undefined,residential,True,False,True,0.0,False,False
+c0ed2c49-e0d49ca5.jpg,21.211816,daytime,undefined,city street,True,False,True,0.0,False,False
+c0ed2c49-e0d49ca5.jpg,23.707325999999966,daytime,undefined,city street,True,False,True,0.0,False,False
+c0ed2c49-e0d49ca5.jpg,28.698343000000023,daytime,undefined,city street,True,False,True,0.0,False,False
+c0ed2c49-e0d49ca5.jpg,16.22080200000005,daytime,undefined,city street,True,False,True,0.0,False,False
+c0ed2c49-e0d49ca5.jpg,26.202833999999996,daytime,undefined,city street,True,False,True,0.0,False,False
+c0ed2c49-e0d49ca5.jpg,24.87190300000003,daytime,undefined,city street,True,False,True,0.0,False,False
+c0efbe92-541cb3fa.jpg,9.979461000000015,daytime,overcast,city street,True,False,True,0.0,False,False
+c0efbe92-541cb3fa.jpg,12.97330199999999,daytime,overcast,city street,True,False,True,0.0,False,False
+c0efbe92-541cb3fa.jpg,23.950709000000018,daytime,overcast,city street,True,False,True,0.0,True,True
+c0efbe92-541cb3fa.jpg,21.95481699999999,daytime,overcast,city street,True,False,True,0.0,False,False
+c0efbe92-541cb3fa.jpg,18.960977999999955,daytime,overcast,city street,True,False,True,0.0,False,False
+c0efbe92-541cb3fa.jpg,18.96097800000001,daytime,overcast,city street,True,False,True,0.0,False,False
+c11f4171-fe3bf475.jpg,28.360748,night,clear,highway,True,False,True,0.0,False,False
+c124e51c-31bb804d.jpg,21.59999099999999,daytime,rainy,city street,True,False,True,0.0,False,False
+c13b9590-fbc531ea.jpg,17.572878000000003,night,clear,city street,True,False,True,0.0,False,False
+c167c2a8-3a6f62c1.jpg,28.207983000000013,daytime,clear,city street,True,False,True,0.0,False,False
+c167c2a8-3a6f62c1.jpg,15.279322999999977,daytime,clear,city street,True,False,True,0.0,False,False
+c1de2ece-5e60449c.jpg,21.159179999999992,night,clear,city street,True,False,True,0.0,False,False
+c1de2ece-5e60449c.jpg,30.416319999999928,night,clear,city street,True,False,True,0.0,False,False
+c1f4b883-84444018.jpg,14.326536999999973,dawn/dusk,snowy,city street,True,False,True,0.0,False,False
+c1fdd182-28e0d6aa.jpg,16.505674,daytime,clear,city street,True,False,True,0.0,False,False
+c210f326-88ad92d0.jpg,28.940435999999977,daytime,undefined,city street,True,False,True,0.0,False,False
+c210f326-88ad92d0.jpg,31.93428399999999,daytime,undefined,city street,True,False,True,0.0,False,False
+c210f326-88ad92d0.jpg,17.963032,daytime,undefined,city street,True,False,True,0.0,False,False
+c21d47dc-fd0bdc45.jpg,26.651614999999993,daytime,undefined,city street,True,False,True,0.0,False,False
+c26f2635-1d311675.jpg,27.44848399999995,night,snowy,city street,True,False,True,0.0,False,False
+c273e0e3-524fae66.jpg,22.52607499999999,daytime,clear,city street,True,False,True,0.0,False,True
+c273e0e3-524fae66.jpg,29.283896000000027,daytime,clear,city street,True,False,True,0.0,False,False
+c273e0e3-524fae66.jpg,31.53650399999998,daytime,clear,city street,True,False,True,0.0,False,False
+c2937a02-5e3132bb.jpg,20.555889000000036,daytime,overcast,city street,False,False,True,0.0,False,False
+c2bc5a4c-69603eab.jpg,28.32317900000001,daytime,undefined,city street,False,False,True,0.0,False,False
+c2bc5a4c-69603eab.jpg,21.886089999999996,daytime,undefined,city street,False,False,True,0.0,False,False
+c2f149f0-1074361e.jpg,29.938387000000034,daytime,overcast,city street,True,False,True,0.0,True,True
+c2f149f0-1074361e.jpg,25.946601999999984,daytime,overcast,city street,True,False,True,0.0,False,True
+c2f149f0-1074361e.jpg,26.944547999999998,daytime,overcast,city street,True,False,True,0.0,False,False
+c2f149f0-1074361e.jpg,22.952765,daytime,overcast,city street,True,False,True,0.0,False,False
+c2f149f0-1074361e.jpg,14.969193000000018,daytime,overcast,city street,True,False,True,0.0,False,False
+c2f149f0-1074361e.jpg,11.975354999999979,daytime,overcast,city street,True,False,True,0.0,False,False
+c2f149f0-1074361e.jpg,29.938387000000034,daytime,overcast,city street,True,False,True,0.0,False,False
+c3148906-5b3db383.jpg,15.283023000000014,daytime,partly cloudy,city street,False,False,True,0.0,False,False
+c321c219-54340460.jpg,13.92526700000002,daytime,clear,city street,True,False,True,0.0,False,False
+c321c219-54340460.jpg,15.191201999999976,daytime,clear,city street,True,False,True,0.0,False,False
+c321c219-54340460.jpg,12.659334000000001,daytime,clear,city street,True,False,True,0.0,False,False
+c321c219-54340460.jpg,24.052733999999987,daytime,clear,city street,True,False,True,0.0,False,False
+c37884fa-ef0b1d8e.jpg,30.614182,daytime,undefined,city street,True,False,True,0.0,False,False
+c3fdd07a-70b28379.jpg,26.02205399999997,daytime,overcast,city street,True,False,True,0.0,False,False
+c3fdd07a-70b28379.jpg,22.960635999999965,daytime,overcast,city street,True,False,True,0.0,False,False
+c45d3e0a-93a52b80.jpg,17.468555999999978,daytime,overcast,city street,True,False,True,0.0,False,False
+c45d3e0a-93a52b80.jpg,21.211817999999994,daytime,overcast,city street,True,False,True,0.0,False,False
+c45d3e0a-93a52b80.jpg,21.211817999999994,daytime,overcast,city street,True,False,True,0.0,False,False
+c46ab79d-5e0c7623.jpg,15.42858000000001,daytime,undefined,city street,True,False,True,0.0,False,False
+c47ac0cd-7e14e3f2.jpg,30.898011999999994,daytime,undefined,city street,True,False,True,0.0,False,False
+c47ac0cd-7e14e3f2.jpg,15.449005,daytime,undefined,city street,True,False,True,0.0,False,False
+c47ac0cd-7e14e3f2.jpg,11.586753999999985,daytime,undefined,city street,True,False,True,0.0,False,False
+c47ac0cd-7e14e3f2.jpg,15.449005,daytime,undefined,city street,True,False,True,0.0,False,False
+c4af4030-d3b1831d.jpg,20.022460000000024,night,clear,city street,False,False,True,0.0,False,False
+c4e96efa-cbe1be6a.jpg,5.1157910000000015,daytime,rainy,city street,True,False,True,0.0,False,False
+c4eb5462-184dced9.jpg,27.40785299999999,daytime,undefined,city street,True,False,True,0.0,False,False
+c4eb5462-184dced9.jpg,29.365556000000026,daytime,undefined,city street,True,False,True,0.0,False,True
+c4eb96a1-92fb9d6f.jpg,29.17533599999996,daytime,snowy,city street,True,False,True,0.0,True,False
+c4f62823-9d3f8519.jpg,29.719449999999995,daytime,clear,city street,False,False,True,0.0,False,False
+c503f2e8-55cc08bf.jpg,30.710879999999975,daytime,clear,city street,True,False,True,0.0,True,True
+c503f2e8-55cc08bf.jpg,24.56870399999997,daytime,clear,city street,True,False,True,0.0,False,True
+c503f2e8-55cc08bf.jpg,24.568704000000025,daytime,clear,city street,True,False,True,0.0,False,False
+c50410a9-da5e3b8d.jpg,26.944548999999995,daytime,overcast,city street,True,False,True,0.0,False,False
+c52b6d8b-defd3a03.jpg,28.687479999999994,daytime,undefined,city street,False,False,True,0.0,False,False
+c5694077-e345e2a8.jpg,26.999990000000025,daytime,overcast,city street,False,False,True,0.0,False,False
+c5694077-e345e2a8.jpg,29.039058999999952,daytime,overcast,city street,False,False,False,0.575018584728241,True,True
+c5694077-e345e2a8.jpg,16.19999200000001,daytime,overcast,city street,False,False,True,0.0,False,False
+c5694077-e345e2a8.jpg,14.849994999999979,daytime,overcast,city street,False,False,True,0.0,False,False
+c5694077-e345e2a8.jpg,10.799995000000024,daytime,overcast,city street,False,False,True,0.0,False,False
+c5694077-e345e2a8.jpg,29.083474000000024,daytime,overcast,city street,True,False,True,0.0,False,True
+c5694077-e345e2a8.jpg,22.960635999999965,daytime,overcast,city street,True,False,True,0.0,False,False
+c569c251-8a583641.jpg,16.83779899999996,daytime,clear,city street,True,False,True,0.0,False,True
+c57906c2-0f8c5acb.jpg,31.896374000000037,daytime,undefined,highway,False,False,True,0.0,False,False
+c57906c2-0f8c5acb.jpg,25.181348000000014,daytime,undefined,highway,False,False,True,0.0,False,True
+c57a44ff-5cf5202c.jpg,29.38034399999998,night,clear,city street,False,False,True,0.0,False,False
+c5e32cf6-89b8fb88.jpg,23.70732700000002,daytime,clear,city street,True,False,True,0.0,False,False
+c5fe7f8b-522055d5.jpg,17.464068999999995,daytime,clear,city street,True,False,True,0.0,False,False
+c60144b6-62841efb.jpg,27.509457999999995,night,clear,city street,True,False,True,0.0,False,False
+c6085e74-b63938e2.jpg,14.969192000000021,daytime,rainy,city street,True,False,True,0.0,False,False
+c60dc8c4-3c29b3e3.jpg,28.207983000000013,daytime,rainy,residential,False,False,True,0.0,False,True
+c60dc8c4-3c29b3e3.jpg,29.383312999999987,daytime,rainy,residential,True,False,False,0.5347188115119934,True,True
+c682e86e-049c847f.jpg,14.326534999999978,daytime,overcast,city street,False,False,True,0.0,False,False
+c682e86e-049c847f.jpg,20.938785999999993,daytime,overcast,city street,False,False,True,0.0,False,False
+c682e86e-049c847f.jpg,23.14286800000002,daytime,overcast,city street,False,False,True,0.0,False,False
+c682e86e-049c847f.jpg,19.836743999999953,daytime,overcast,city street,False,False,True,0.0,False,False
+c682e86e-049c847f.jpg,19.836743999999953,daytime,overcast,city street,False,False,True,0.0,False,False
+c6921a51-1735be44.jpg,16.53062,daytime,clear,city street,True,False,True,0.0,False,False
+c6921a51-1735be44.jpg,15.428579999999954,daytime,clear,city street,True,False,True,0.0,False,False
+c6921a51-1735be44.jpg,16.530619,daytime,clear,city street,True,False,True,0.0,True,True
+c6921a51-1735be44.jpg,17.63266100000004,daytime,clear,city street,True,False,True,0.0,False,False
+c6921a51-1735be44.jpg,16.53062,daytime,clear,city street,True,False,True,0.0,False,False
+c6adfd20-170409d2.jpg,28.631419000000022,night,clear,city street,True,False,True,0.0,False,False
+c6bf8d8a-8bb7b192.jpg,29.938386999999977,night,clear,city street,True,False,True,0.0,False,False
+c6dca574-6e641016.jpg,27.450589000000036,daytime,partly cloudy,residential,False,False,True,0.0,False,True
+c70a8ace-931896fd.jpg,25.833870999999988,dawn/dusk,rainy,city street,False,False,True,0.0,False,False
+c70a8ace-931896fd.jpg,25.833870999999988,dawn/dusk,rainy,city street,False,False,True,0.0,False,False
+c70a8ace-931896fd.jpg,29.06310000000002,dawn/dusk,rainy,city street,False,False,True,0.0,False,True
+c7706d20-daa7bd9c.jpg,28.698342000000025,daytime,clear,city street,True,False,True,0.0,False,False
+c7e61874-56decdeb.jpg,31.75133299999999,daytime,undefined,city street,True,False,True,0.0,True,False
+c7e61874-56decdeb.jpg,25.605912999999987,daytime,undefined,city street,True,False,True,0.0,False,False
+c7ec3b49-2dea9747.jpg,18.965857000000028,daytime,clear,residential,True,False,True,0.0,False,False
+c807d32d-e5383e74.jpg,15.337275000000005,daytime,clear,city street,True,False,True,0.0,False,False
+c807d32d-e5383e74.jpg,15.337276000000003,daytime,clear,city street,True,False,True,0.0,False,False
+c807d32d-e5383e74.jpg,14.69822499999998,daytime,clear,city street,True,False,True,0.0,False,False
+c83c10de-e0aee9ee.jpg,26.840233999999995,daytime,clear,residential,True,False,True,0.0,False,False
+c8628ccd-a4bc1f43.jpg,30.614182,dawn/dusk,undefined,city street,True,False,True,0.0,False,False
+c8628ccd-a4bc1f43.jpg,13.776384000000007,dawn/dusk,undefined,city street,True,False,True,0.0,False,False
+c8628ccd-a4bc1f43.jpg,26.659851999999972,dawn/dusk,undefined,city street,True,False,True,0.0,False,False
+c8628ccd-a4bc1f43.jpg,21.429925999999995,dawn/dusk,undefined,city street,True,False,True,0.0,False,False
+c8628ccd-a4bc1f43.jpg,27.552763,dawn/dusk,undefined,city street,True,False,True,0.0,False,False
+c8628ccd-a4bc1f43.jpg,19.899218999999988,dawn/dusk,undefined,city street,True,False,True,0.0,False,False
+c89a2698-9dba31c1.jpg,19.964065000000005,dawn/dusk,undefined,city street,True,False,True,0.0,False,False
+c89a2698-9dba31c1.jpg,18.71631000000002,dawn/dusk,undefined,city street,True,False,True,0.0,False,False
+c89a2698-9dba31c1.jpg,29.946098000000006,dawn/dusk,undefined,city street,True,False,True,0.0,False,False
+c8f1cdd6-9d2a3186.jpg,14.97305,daytime,overcast,city street,True,False,True,0.0,False,False
+c8f1cdd6-9d2a3186.jpg,16.22080299999999,daytime,overcast,city street,True,False,True,0.0,False,False
+c9283177-1ac311e2.jpg,29.938387000000034,daytime,overcast,city street,False,False,True,0.0,False,True
+c9283177-1ac311e2.jpg,30.93633299999999,daytime,overcast,city street,False,False,True,0.0,False,False
+c9283177-1ac311e2.jpg,28.94043899999997,daytime,overcast,city street,False,False,True,0.0,False,False
+c9557697-8a2ab930.jpg,23.17350799999997,night,clear,city street,True,False,True,0.0,False,False
+c9557697-8a2ab930.jpg,21.88609100000002,night,clear,city street,True,False,True,0.0,False,False
+c9557697-8a2ab930.jpg,29.610593999999992,night,clear,city street,True,False,True,0.0,False,False
+c993615f-20359e85.jpg,20.717587999999978,daytime,clear,city street,True,False,True,0.0,False,False
+c9df3b7e-4701c0f2.jpg,31.451487999999983,night,clear,city street,False,False,True,0.0,False,False
+ca1543ec-6ad48f6e.jpg,29.719448999999997,daytime,clear,city street,True,False,True,0.0,False,False
+ca1543ec-6ad48f6e.jpg,31.467651999999987,daytime,clear,city street,True,False,True,0.0,False,False
+ca1543ec-6ad48f6e.jpg,17.482028000000014,daytime,clear,city street,True,False,True,0.0,False,False

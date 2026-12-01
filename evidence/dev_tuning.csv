@@ -1,0 +1,13 @@
+match,edge_filter,tile_conf,dev_hits
+iou,False,0.25,28
+iou,False,0.35,18
+iou,False,0.45,13
+iou,True,0.25,25
+iou,True,0.35,15
+iou,True,0.45,12
+ios,False,0.25,25
+ios,False,0.35,15
+ios,False,0.45,12
+ios,True,0.25,25
+ios,True,0.35,15
+ios,True,0.45,12

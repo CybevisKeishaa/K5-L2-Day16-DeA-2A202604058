@@ -1,0 +1,18 @@
+{
+  "sha256": "1ce9beb98ee25bc8be459552b6c46cf48382117705997d9a9c6c53f0412d6f71",
+  "locked_at": "2026-12-01T11:32:31+07:00",
+  "v1": "yolo26n.pt",
+  "ultralytics": "8.4.224",
+  "config": {
+    "match": "iou",
+    "edge_filter": false,
+    "tile_conf": 0.25
+  },
+  "small_h": 32.0,
+  "k": 50,
+  "seeds": {
+    "split": 42,
+    "baseline": 16
+  },
+  "pool_images_with_person_pred": 737
+}
