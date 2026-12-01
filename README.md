@@ -35,7 +35,7 @@ Các ID, số liệu và nguồn dưới đây là dữ liệu giả lập. Khi 
 ```json
 {
   "schema": "day16-codex-v1",
-  "group_id": "NHOM-DEMO",
+  "group_id": "2A202603",
   "track": "A",
   "status": "completed",
   "protocol": {
@@ -78,95 +78,172 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ## Khung báo cáo nộp bài
 
+Điền nội dung thật dưới từng mục sau.
+
+> Toàn bộ số liệu dưới đây lấy từ lần chạy ngày 2026-12-01 trên Kaggle (Tesla T4) và khớp với các tệp trong `evidence/`. Danh sách đã chọn được khóa bằng mã băm trước khi mở nhãn kho ứng viên (xem mục *Cài đặt và chạy lại*).
+
 ### Vấn đề và nghiên cứu
 
-- **Phạm vi và định nghĩa lỗi mục tiêu (`target_failure`):** Tìm thêm ảnh chứa **người nhỏ bị bỏ sót** trên bộ dữ liệu ảnh đời thực. Một ảnh được xác minh có lỗi mục tiêu (`verified=true`) khi có ít nhất một nhãn người đơn lẻ (`category_id=1`, `iscrowd=0`) với **chiều cao khung bao `< 32 px`** mà mô hình phát hiện chuẩn **YOLOv8n** (`ultralytics 8.4.222`, pretrained COCO, `imgsz=640`, `conf=0.30`) bỏ sót (không có dự đoán lớp `person` nào đạt `IoU >= 0.50`).
-- **Tài liệu kỹ thuật tham khảo:**
-  1. F. C. Akyon, S. O. Altinuc, A. Temizel, *"Slicing Aided Hyper Inference and Fine-Tuning for Small Object Detection (SAHI)"*, **IEEE ICIP 2022** (https://arxiv.org/abs/2202.06934).
-  2. T.-Y. Lin et al., *"Microsoft COCO: Common Objects in Context"*, **ECCV 2014** (https://arxiv.org/abs/1405.0312) — định nghĩa đối tượng nhỏ và cấu trúc nhãn `instances_val2017.json`.
-- **Giả thuyết và lý do chọn phương pháp:** Các detector một pha chạy ở độ phân giải cố định `640×640` thường làm mất thông tin chi tiết của người ở xa (`h < 32 px`) do bước giảm mẫu (downsampling). Theo ý tưởng **SAHI**, nếu cắt ảnh thành lưới **2×2 ô chồng lấp 20%** và chạy lại chính `YOLOv8n` ở độ phân giải `640` trên từng ô (không dùng bất kỳ nhãn nào của tập `pool`), các người nhỏ sẽ được phóng lớn tương đối và xuất hiện trong dự đoán theo ô nhưng **không khớp (`IoU < 0.50`) với dự đoán toàn ảnh chuẩn**. Do đó, mức độ **bất đồng giữa suy luận theo ô 2×2 và suy luận chuẩn (Tiled Inference Disagreement)** là tín hiệu không giám sát mạnh, tất định (`seed=null`), dễ tái lập để xếp hạng tìm ảnh có người nhỏ bị bỏ sót.
+**Phạm vi và lỗi mục tiêu.** Tìm ảnh camera hành trình có **người nhỏ bị bỏ sót**. Một ảnh có lỗi mục tiêu (`verified=true`) khi có ít nhất một người trong nhãn gốc (BDD100K `pedestrian` hoặc `rider`) **cao dưới 32 px** trên ảnh gốc 1280×720 mà mô hình v1 **`yolo26n.pt`** (Ultralytics 8.4.224, pretrained COCO, `imgsz=640`) không có khung `person` nào với **độ tin cậy ≥ 0,30** và **IoU ≥ 0,50**.
+
+**Tài liệu kỹ thuật đã đọc.**
+1. F. C. Akyon, S. O. Altinuc, A. Temizel, *Slicing Aided Hyper Inference and Fine-tuning for Small Object Detection (SAHI)*, IEEE ICIP 2022 — https://arxiv.org/abs/2202.06934. Cơ sở cho ý tưởng cắt ảnh thành ô để phóng to vật nhỏ.
+2. F. Yu et al., *BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning*, CVPR 2020 — https://arxiv.org/abs/1805.04687. Cấu trúc nhãn, thuộc tính `timeofday` / `weather` / `scene`.
+3. Tài liệu Ultralytics YOLO26 — https://docs.ultralytics.com/. Mô hình v1.
+
+**Chẩn đoán v1 trên tập dev (1.000 ảnh, chỉ dev được xem nhãn).** Recall tại IoU 0,5, conf ≥ 0,30, theo chiều cao khung bao (`evidence/dev_recall_by_class_size.csv`):
+
+| Lớp | small (< 32 px) | medium (32–96 px) | large (≥ 96 px) |
+|---|---|---|---|
+| pedestrian | 0,01 (n = 305) | 0,18 (n = 773) | 0,71 (n = 242) |
+| rider | 0,00 (n = 15) | 0,17 (n = 53) | 0,62 (n = 21) |
+| car | 0,08 (n = 4.848) | 0,50 (n = 3.898) | 0,81 (n = 1.683) |
+
+Có **hai điểm yếu chồng lên nhau**:
+- **Kích thước:** recall của người đi bộ tụt từ 0,71 (large) xuống 0,01 (small). v1 bỏ sót **317/320 người nhỏ (99%)**.
+- **Lệch miền:** v1 train trên COCO, nên ngay cả người lớn cũng chỉ đạt recall 0,71 trên ảnh camera hành trình.
+
+**Vì sao bỏ sót** (3 thí nghiệm can thiệp trên 317 ca bị sót, `evidence/dev_small_person_diagnosis.csv`):
+
+| Đổi yếu tố | Tìm lại được |
+|---|---|
+| Chạy theo lưới 2×2 (người to ~1,7×) | 5% |
+| Hạ ngưỡng tin cậy 0,30 → 0,05 | 6% |
+| Box lệch (IoU 0,1–0,5) | 1% |
+| **Không thấy ở cả 3 cách** | **89%** |
+
+Phần lớn người nhỏ vẫn quá nhỏ ngay cả khi phóng to 1,7 lần. Ví dụ người cao 24 px chỉ còn 12 px khi chạy toàn ảnh và 20 px khi chạy theo ô. Cắt lát theo `timeofday`, `weather`, `scene`, `occluded` không phân biệt được gì vì tỷ lệ bỏ sót đều ≈ 95–100% (hiệu ứng trần).
+
+**Giả thuyết và lý do chọn phương pháp.** Dù lưới ô chỉ *phục hồi* được ít người, **sự bất đồng** giữa chạy theo ô và chạy toàn ảnh vẫn có thể là tín hiệu tốt để *xếp hạng* ảnh có người nhỏ. Phương pháp này:
+- không cần nhãn và không cần mô hình thứ hai;
+- tất định (`seed = null`);
+- chạy theo ý tưởng của SAHI.
 
 ### Dữ liệu và quyền sử dụng
 
-- **Nguồn dữ liệu:** **COCO 2017 `val2017`** (5.000 ảnh đời thực, nguồn chính thức https://cocodataset.org/, bản tải trên Kaggle `awsaf49/coco-2017-dataset`, truy cập ngày `2026-11-30`).
-- **Lý do chọn dữ liệu:** Khớp hoàn toàn với lớp `person` của mô hình `YOLOv8n` pretrained COCO; tỷ lệ nền ảnh có người nhỏ bị bỏ sót ở mức tự nhiên (~12,6%), giúp phép so sánh với chọn ngẫu nhiên phản ánh thực tế; tệp `instances_val2017.json` lưu sẵn mã giấy phép Flickr của từng ảnh để kiểm soát quyền chia sẻ chính xác.
-- **Cách chia tập và tách độc lập (`split_rule`):** Toàn bộ 5.000 ảnh `val2017` được tách cố định bằng `seed=42` thành:
-  - `dev`: **1.000 ảnh** (tỷ lệ lỗi nền `127/1000 = 12,7%`) — chỉ dùng để chọn ngưỡng tin cậy cho nhánh tiled (`tile_conf_thr ∈ {0.25, 0.30, 0.35, 0.40}`).
-  - `pool`: **4.000 ảnh** (tỷ lệ lỗi nền thực tế `502/4000 = 12,55%`) — giả lập kho chưa gán nhãn; **nhãn của `pool` bị khóa hoàn toàn** trong bước xếp hạng và chỉ mở sau khi chốt danh sách Top-50 của cả hai cách.
-  - *Giới hạn:* COCO `val2017` là các ảnh Flickr độc lập, không có mã cảnh/video đi kèm nên cột `group_id` trong [data_manifest.csv](data_manifest.csv) được ghi `unknown` theo quy ước đề bài và tách ở mức ảnh.
-- **Quyền sử dụng (dữ liệu, nhãn, mô hình):**
-  - **Nhãn COCO 2017:** giấy phép **CC BY 4.0** (COCO Consortium).
-  - **Ảnh `val2017`:** thuộc **Flickr Terms of Use**, từng ảnh có giấy phép riêng trong trường `license` của `instances_val2017.json`. Toàn bộ 100 ảnh xuất hiện trong [evidence/selected.csv](evidence/selected.csv) đều được ghi đầy đủ URL, giấy phép gốc và mã băm SHA-256 trong [data_manifest.csv](data_manifest.csv) (`rights_status=allowed`, `approved_use=lab`, kiểm quyền ngày `2026-11-30` bởi `2A202604058`).
-  - **Quyền chia sẻ tư liệu minh họa (`share_allowed`):** Chỉ đặt `share_allowed=yes` cho các ảnh có giấy phép cho phép tạo phái sinh & chia sẻ lại có ghi nguồn (CC BY 2.0, CC BY-SA 2.0, No known copyright restrictions, US Gov Work); các ảnh giấy phép `NC` hoặc `NoDerivs` đều đặt `share_allowed=no` và **không** chia sẻ ảnh gốc trong repo. Cả **4 ảnh minh họa** trong `evidence/examples/` đều được chọn nghiêm ngặt từ nhóm `share_allowed=yes`.
-  - **Mô hình `YOLOv8n`:** Ultralytics AGPL-3.0 (dùng cho mục đích học thuật/lab).
+- **Nguồn:** BDD100K, tập `val` 10.000 ảnh (`100k/val`), nhãn bản 2018 `bdd100k_labels_images_val.json`, lấy từ bản tải trên Kaggle (dataset `bdd100k`). Truy cập ngày 2026-12-01.
+- **Lý do chọn:**
+  - ảnh giao thông thật, có nhiều người ở xa;
+  - lớp `pedestrian` / `rider` tương ứng trực tiếp với lớp `person` của mô hình COCO;
+  - có sẵn thuộc tính ảnh và thuộc tính đối tượng để chẩn đoán.
+- **Chia tập (`split_rule`):** xáo 10.000 ảnh bằng `seed = 42` →
+  - **dev 1.000 ảnh:** chẩn đoán, chốt ngưỡng, chọn cấu hình;
+  - **pool 4.000 ảnh:** kho ứng viên, nhãn bị khóa đến khi chốt danh sách;
+  - **5.000 ảnh excluded** để vừa thời gian chạy.
+  - Danh sách ảnh lấy từ thư mục ảnh, không lấy từ tệp nhãn.
+- **Mã cảnh:** mỗi ảnh BDD100K là một khung hình trích từ **một video riêng**, nên `group_id` trong manifest là mã video (tên tệp bỏ đuôi). Dev và pool không có chung video.
+- **Chốt ngưỡng "người nhỏ" theo quy tắc định trước:** dùng 32 px; nếu tỷ lệ ảnh lỗi trên dev vượt 50% thì đổi sang 24 px. Trên dev: 32 px → 14,8%, 24 px → 8,7%, nên **giữ 32 px**.
+- **Quyền sử dụng:**
+  - **Ảnh và nhãn BDD100K:** BDD100K License (© 2018 The Regents of the University of California, https://doc.bdd100k.com/license.html). Cho phép dùng, sao chép, sửa đổi và phân phối cho mục đích giáo dục, nghiên cứu, phi lợi nhuận, kèm thông báo bản quyền. `rights_status = allowed`, `approved_use = lab-noncommercial`, kiểm quyền ngày 2026-12-01.
+  - **Chia sẻ:** `share_allowed = review` cho mọi mẫu, cho đến khi người kiểm quyền xác nhận việc đưa ảnh minh họa lên repo. Mỗi ảnh minh họa đều có dòng bản quyền ở chân ảnh.
+  - **Mô hình:** Ultralytics YOLO26, giấy phép AGPL-3.0, dùng cho mục đích học tập.
+- **Giới hạn:**
+  - Nhãn BDD100K không gán đủ mọi người ở rất xa, nên một số ca "sai" có thể là người thật không có nhãn.
+  - Chỉ dùng 5.000/10.000 ảnh val.
 
 ### Cài đặt và chạy lại
 
-- **Môi trường đã chạy (Kaggle GPU):**
-  - Kernel công khai: https://www.kaggle.com/code/keishaaaa/k5-l2-day-16-track-a-2a202604058
-  - Phần cứng: `Tesla T4`, tổng thời gian chạy: `417,87 giây` (~7 phút cho toàn bộ 5.000 ảnh).
-  - Phiên bản thư viện: `Python 3.13.16`, `torch 2.11.0+cu130`, `ultralytics 8.4.222`, `numpy 2.1.3`.
-- **Mã nguồn tái lập:** [kaggle_kernel/day16_track_a_coco2017.py](kaggle_kernel/day16_track_a_coco2017.py) (cấu hình Kaggle tại [kaggle_kernel/kernel-metadata.json](kaggle_kernel/kernel-metadata.json)).
-- **Lệnh chạy lại khi demo:**
-  - Chạy lại trên Kaggle qua CLI:
-    ```bash
-    kaggle kernels push -p kaggle_kernel
-    ```
-  - Hoặc chạy trực tiếp trên máy local (khi đã có `data/raw/coco2017/val2017` và `instances_val2017.json`):
-    ```bash
-    pip install ultralytics pillow numpy
-    python kaggle_kernel/day16_track_a_coco2017.py
-    ```
+- **Môi trường:** Kaggle, GPU Tesla T4, Python 3.13.16, torch 2.11.0+cu130, ultralytics 8.4.224, numpy 2.1.3. Thời gian chạy 571 giây.
+- **Mã nguồn:** `notebook/lab-16.ipynb`, chạy lần lượt Bước 0 → Bước 10. Mọi tham số nằm ở ô Bước 0.
+  - Bước 1: chia tập.
+  - Bước 2: suy luận, lưu vào `evidence/predictions/std.csv` và `tile.csv`.
+  - Bước 4–5: chẩn đoán và chọn cấu hình trên dev.
+  - Bước 6: chọn và khóa.
+  - Bước 7: mở nhãn và xác minh.
+  - Bước 8–10: phân tích lỗi, ảnh minh họa, ghi tệp nộp.
+- **Cấu hình chính:**
+  - K = 50; baseline seed 16;
+  - lưới 2×2 chồng 20%;
+  - cấu hình bộ chọn chốt trên dev: `match = iou, edge_filter = False, tile_conf = 0.25`.
+- **Bằng chứng khóa danh sách:** danh sách được ghi vào `evidence/selected_LOCKED.csv` lúc **2026-12-01T11:32:31+07:00**, *trước* khi nạp nhãn pool. Mã băm trong `evidence/lock.json`:
+  `1ce9beb98ee25bc8be459552b6c46cf48382117705997d9a9c6c53f0412d6f71`
+- **Bước chạy lại khi demo (không cần GPU)**, kiểm tra danh sách không bị sửa sau khi khóa:
+  ```bash
+  python -c "import hashlib;print(hashlib.sha256(open('evidence/selected_LOCKED.csv','rb').read()).hexdigest())"
+  ```
+  Kết quả phải trùng với `sha256` trong `evidence/lock.json`.
+- **Link xem:** <!-- TODO: dán link Kaggle notebook / repo mà người chấm có quyền xem -->
 
 ### Đối chứng và kết quả
 
-- **Điều kiện so sánh:** Cùng kho ứng viên `pool` (`4.000` ảnh, nhãn khóa), cùng đơn vị đánh giá `image`, cùng ngân sách chọn `K = 50` ảnh.
-- **Chọn ngưỡng trên `dev` (1.000 ảnh) trước khi chạy trên `pool`:**
+**Điều kiện so sánh:** cùng pool 4.000 ảnh, cùng đơn vị đếm là **ảnh**, cùng K = 50, cùng quy tắc xác minh bằng nhãn gốc. Tỷ lệ nền thật của pool (tính sau khi khóa) là 555/4.000 = **13,9%**.
 
-| `tile_conf_thr` | Số ca đúng trên `dev` (`Top-50`) | Tỷ lệ (`Precision@50`) |
-| --- | --- | --- |
-| **0,25 (chọn & khóa)** | **38 / 50** | **76,0%** |
-| 0,30 | 37 / 50 | 74,0% |
-| 0,35 | 36 / 50 | 72,0% |
-| 0,40 | 36 / 50 | 72,0% |
+**Chọn cấu hình trên dev** (`evidence/dev_tuning.csv`, 12 cấu hình). Cấu hình `match = iou, edge_filter = False, tile_conf = 0.25` trúng **28/50** ảnh trên dev. Các biến thể lọc box chạm biên hoặc so khớp IoS đạt tối đa 25/50; ngưỡng cao hơn giảm còn 12–18/50.
 
-- **Kết quả chính thức trên `pool` (4.000 ảnh, `K = 50`):**
+**Kết quả trên pool** (`evidence/selected.csv`, `evidence/extra_baseline_person.csv`; khoảng tin cậy Wilson 95%):
 
-| Phương pháp | Mã trong CSV | Cấu hình | Số ảnh có lỗi mục tiêu (`verified=true`) | Tỷ lệ | Chênh lệch so với đối chứng |
-| --- | --- | --- | --- | --- | --- |
-| **Đối chứng (Chọn ngẫu nhiên)** | `baseline` | Random sampling không hoàn lại (`seed=16`) | **7 / 50** | **14,0%** | — |
-| **Đề xuất (SAHI 2×2 Tiled Disagreement)** | `proposed` | `YOLOv8n`, lưới 2×2 overlap 20%, `tile_conf >= 0.25`, `seed=null` | **45 / 50** | **90,0%** | **+76,0 điểm phần trăm** (gấp 6,43×) |
+| Cách chọn | `method` | Ảnh có lỗi / K | Tỷ lệ | CI 95% |
+|---|---|---|---|---|
+| Đối chứng: ngẫu nhiên toàn pool, seed 16 | `baseline` | **7 / 50** | **14%** | 7,0–26,2% |
+| Đề xuất: bất đồng lưới 2×2 – toàn ảnh | `proposed` | **34 / 50** | **68%** | 54,2–79,2% |
+| *Đối chứng phụ:* ngẫu nhiên trong 737 ảnh pool mà v1 thấy ≥ 1 người, seed 16 | `baseline_person` | 22 / 50 | 44% | 31,2–57,7% |
 
-- **Bằng chứng chi tiết:**
-  - Danh sách Top-50 từng phương pháp: [evidence/selected.csv](evidence/selected.csv) (100 dòng, không trùng mẫu giữa 2 danh sách).
-  - Manifest & kiểm quyền 100 mẫu: [data_manifest.csv](data_manifest.csv).
-  - Nhật ký chỉ số & phân tích lỗi: [evidence/metrics_summary.json](evidence/metrics_summary.json).
-- **Minh họa 4 ảnh thực tế (đều thuộc giấy phép CC BY 2.0 / CC BY-SA 2.0, `share_allowed=yes`):**
-  1. **Proposed đúng (TP) — Hạng #6 (`coco-val-000000377723`, CC BY 2.0):** Phát hiện ảnh có **2 người nhỏ bị bỏ sót** (tài xế trong xe buýt và người đứng sau đám đông).
-     ![Proposed TP Rank 6](evidence/examples/proposed_tp_rank06_id000000377723.png)
-  2. **Proposed đúng (TP) — Hạng #10 (`coco-val-000000364884`, CC BY-SA 2.0):** Phát hiện ảnh có **11 người nhỏ bị bỏ sót**.
-     ![Proposed TP Rank 10](evidence/examples/proposed_tp_rank10_id000000364884.png)
-  3. **Proposed sai (FP) — Hạng #32 (`coco-val-000000572620`, CC BY 2.0):** `verified=false` (0 người nhỏ đơn lẻ `iscrowd=0` bị bỏ sót, nhưng có đám đông `iscrowd=1` ở hậu cảnh — phân tích chi tiết bên dưới).
-     ![Proposed FP Rank 32](evidence/examples/proposed_fp_rank32_id000000572620.png)
-  4. **Baseline đối chứng — Hạng #5 (`coco-val-000000249025`, CC BY-SA 2.0):** `verified=false`, mẫu ngẫu nhiên không chứa người nhỏ bị bỏ sót.
-     ![Baseline Neg Rank 5](evidence/examples/baseline_neg_rank05_id000000249025.png)
+- **Proposed so với đối chứng: +54 điểm phần trăm** (gấp 4,9 lần). Fisher chính xác một phía p = 2,6 × 10⁻⁸.
+- **Proposed so với đối chứng phụ: +24 điểm phần trăm**, p = 0,013.
+  - Khoảng **một nửa** lợi thế so với ngẫu nhiên đến từ việc chọn ảnh có người.
+  - Phần còn lại, có ý nghĩa thống kê ở mức 0,05, đến từ tín hiệu lưới ô.
+- Hai danh sách chính không trùng ảnh nào (0/50).
+
+**Đúng vì đúng lý do?** Trong 34 ảnh proposed chọn đúng:
+- 19 ảnh (**56%**) có ít nhất một box đáng ngờ trùng (IoU ≥ 0,5) với người nhỏ bị bỏ sót;
+- tính theo box, 25/72 box đáng ngờ (**35%**) trùng người bị bỏ sót.
+
+Các ảnh còn lại được chọn đúng nhưng nhờ tín hiệu gián tiếp, chủ yếu là ảnh đông người (xem phân tích lỗi).
+
+**Ảnh minh họa** (`evidence/examples/`, © 2018 The Regents of the University of California, BDD100K License). Màu: xanh dương = v1 toàn ảnh, xanh lá = box đáng ngờ của bộ chọn, đỏ = người nhỏ GT bị v1 bỏ sót.
+
+1. **Proposed đúng, hạng #1** (`c9aa50be-62caa81b`, ban ngày): 4 người nhỏ bị sót (đỏ) ở nhóm người sau xe; box xanh lá của bộ chọn nằm cùng vùng đó.
+   ![proposed tp 1](evidence/examples/proposed_tp_rank01_c9aa50be-62caa81b.png)
+2. **Proposed đúng, hạng #2** (`b5a09604-69dd5d9f`, ban ngày): 3 người nhỏ bị sót ở vạch qua đường. Nhiều box xanh lá rơi vào đầu những người v1 đã thấy.
+   ![proposed tp 2](evidence/examples/proposed_tp_rank02_b5a09604-69dd5d9f.png)
+3. **Proposed sai, hạng #11** (`b3048201-d86d9cd8`): không có người nhỏ nào bị sót. Phân tích ở mục sau.
+   ![proposed fp 11](evidence/examples/proposed_fp_rank11_b3048201-d86d9cd8.png)
+4. **Đối chứng, hạng #1** (`bb423617-10625110`, ban đêm): đường vắng, không có người. Đây là dạng ảnh điển hình mà chọn ngẫu nhiên thường bốc phải.
+   ![baseline 1](evidence/examples/baseline_neg_rank01_bb423617-10625110.png)
 
 ### Phân tích lỗi và bước tiếp theo
 
-Trong 50 ảnh do `proposed` chọn, có **5 ca sai (`verified=false`)** ở các hạng #1 (`id=36494`), #12 (`id=163057`), #26 (`id=60886`), #32 (`id=572620`) và #37 (`id=82812`). Phân tích định lượng và trực quan cho thấy **3 nguyên nhân chính**:
+**16/50 ảnh proposed chọn sai** (`evidence/error_analysis.csv`). Tổng 21 box đáng ngờ trong các ảnh này được phân loại như sau:
 
-1. **Quy ước gộp đám đông `iscrowd=1` của COCO (4/5 ca sai):** Các ảnh hạng #1, #12, #26, #32 đều có `has_crowd_person=true` với `13` nhãn người đơn lẻ. Trên ảnh minh họa `id=572620` (sân trượt ván), nhánh tiled thực tế đã phát hiện đúng các khán giả rất nhỏ đứng xa bên trái, nhưng COCO gộp họ vào một vùng `iscrowd=1` thay vì gắn khung từng người nên theo luật xác minh nghiêm ngặt `iscrowd=0`, ảnh bị tính là `false`.
-2. **Hiệu ứng cắt biên ô lưới (Tile-boundary truncation):** Khi đường cắt ngang của lưới 2×2 đi qua thân một người lớn, ô phía trên chỉ thấy phần đầu (`h < 32 px`). Khung nhỏ quanh đầu này có `IoU < 0.50` so với khung toàn thân của dự đoán chuẩn (thấy rõ ở các khung xanh lá quanh đầu người đứng chờ xe buýt trong `id=377723` và `id=572620`), làm tăng điểm giả.
-3. **Ngưỡng cứng 32 px:** 3/5 ca sai (`id=36494`, `id=163057`, `id=82812`) thực chất có 2–4 người bị bỏ sót với chiều cao `32–48 px` (ngay sát ngưỡng cắt 32 px).
+| Lý do | Số box | Ý nghĩa |
+|---|---|---|
+| `inside_detected` | 9 | Box nằm trong người v1 đã thấy: đầu hoặc chân bị cắt ở biên ô |
+| `gt_not_small` | 4 | Trùng người có nhãn nhưng cao ≥ 32 px (sát ngưỡng) |
+| `other_class` | 4 | Trùng biển báo, đèn hoặc xe trong nhãn: mô hình nhầm lớp |
+| `no_gt` | 4 | Không trùng nhãn nào: người không được gán nhãn hoặc báo nhầm, cần xem tay |
 
-**Hướng xử lý và kiểm chứng tiếp theo:**
-- Loại bỏ các khung dự đoán theo ô chạm sát biên cắt trong của lưới 2×2, đồng thời thay/kết hợp điều kiện đối chiếu bằng **IoS** (*Intersection over Smaller box* `inter / area(tile_box) < 0.50`) so với dự đoán chuẩn để triệt tiêu hoàn toàn lỗi cắt đầu người lớn.
-- Thử nghiệm mở rộng trên một tập dữ liệu có mã cảnh/video rõ ràng (như VisDrone2019-DET) để kiểm tra khả năng tổng quát hóa khi tách `dev`/`pool` theo cảnh.
+13/16 ca sai là ảnh ban ngày.
+
+**Ca sai minh họa, hạng #11** (`b3048201-d86d9cd8`):
+- Hai box xanh lá nằm ở **chân** của hai người v1 đã phát hiện đúng (người áo xanh giữa ảnh và người bên phải), ngay trên đường cắt ngang của lưới (y ≈ 288 px). Ô phía dưới chỉ thấy phần chân, tạo ra một "người" cao dưới 32 px không khớp IoU với box toàn thân.
+- Box thứ ba là một vật nhỏ phía trái, gần vùng chói trên kính chắn gió, không trùng nhãn nào (`no_gt`, cần xem tay).
+
+**Giới hạn của phương pháp:**
+1. **Hiệu ứng cắt biên và tín hiệu "đông người".** Bộ lọc box chạm biên và so khớp IoS loại được các box "đầu/chân", nhưng trên dev lại làm giảm số ảnh trúng (25 so với 28/50). Lý do: các box đó tình cờ đánh dấu ảnh đông người, mà ảnh đông người hay có người nhỏ. Vì vậy chỉ 56% ảnh trúng là "đúng lý do".
+2. **v1 gần như mù với người nhỏ trên BDD100K.** 89% người nhỏ bị sót không tìm lại được bằng lưới 2×2. Bộ chọn tìm đúng *ảnh*, nhưng phần lớn không chỉ ra đúng *người*.
+
+**Hướng xử lý và kiểm chứng tiếp:**
+- Thử lưới dày hơn (3×3) hoặc chạy ô ở `imgsz = 1280`. Đo trước tỷ lệ phục hồi trên dev (hiện 5%), chỉ giữ cấu hình nâng được con số này.
+- Tách hai tín hiệu thành hai đặc trưng riêng: số người v1 thấy (độ đông) và số box nhỏ không khớp sau khi lọc biên + IoS. Sau đó đo xem tín hiệu nào thật sự đóng góp.
+- Xem tay 4 box `no_gt` để ước lượng tỷ lệ người thật bị thiếu nhãn trong BDD100K.
+- Lặp đối chứng ngẫu nhiên với nhiều seed để báo phân bố, thay vì một lần bốc.
 
 ### Demo và đóng góp
 
-- **Phân công thành viên trong nhóm (3 thành viên):**
-  - **`2A202604058`:** Thiết kế giao thức thử nghiệm ([submission.json](submission.json)), triển khai pipeline `YOLOv8n` + SAHI-style 2×2 trên Kaggle GPU ([kaggle_kernel/day16_track_a_coco2017.py](kaggle_kernel/day16_track_a_coco2017.py)), chạy đối chứng `baseline` vs `proposed` và trình bày demo chạy lại.
-  - **`2A202603247`:** Chuẩn bị dữ liệu COCO 2017 `val2017`, thiết lập tách tập `dev`/`pool` (`seed=42`) chống rò rỉ nhãn, kiểm tra giấy phép Flickr từng ảnh, tính checksum SHA-256 và hoàn thiện [data_manifest.csv](data_manifest.csv).
-  - **`2A202604045`:** Đối chiếu xác minh Top-50 sau khi khóa danh sách ([evidence/selected.csv](evidence/selected.csv)), tổng hợp số liệu ([evidence/metrics_summary.json](evidence/metrics_summary.json)), chọn lọc 4 ảnh minh họa thuộc nhóm `share_allowed=yes` và viết phân tích 5 ca sai.
-- **Bước demo:** Chạy trực tiếp hoặc đối chiếu log thực thi trên Kaggle Kernel (https://www.kaggle.com/code/keishaaaa/k5-l2-day-16-track-a-2a202604058), kiểm tra sự khớp giữa [evidence/selected.csv](evidence/selected.csv), [data_manifest.csv](data_manifest.csv) và [submission.json](submission.json), sau đó giải thích trực tiếp ca sai `coco-val-000000572620` (ảnh hưởng của vùng đám đông `iscrowd=1` và hiện tượng cắt biên ô lưới 2×2).
+<!-- TODO: thay bằng mã/tên thật của từng thành viên và kiểm tra lại phân công -->
+
+| Thành viên | Phần việc |
+|---|---|
+| `2A202603247` | Thiết kế giao thức (`submission.json`), chạy notebook trên Kaggle, khóa danh sách và demo kiểm mã băm |
+| `2A202604058` | Chuẩn bị BDD100K, chia dev/pool, kiểm quyền sử dụng, hoàn thiện `data_manifest.csv` |
+| `2A202604045` | Chẩn đoán v1 trên dev, xác minh kết quả, phân tích 16 ca sai và chọn ảnh minh họa |
+
+**Bước demo:**
+1. Chạy lệnh kiểm mã băm ở mục *Cài đặt và chạy lại*. Kết quả trùng `evidence/lock.json` chứng minh danh sách không bị sửa sau khi mở nhãn.
+2. Mở `evidence/selected.csv` và bảng kết quả: 7/50 so với 34/50.
+3. Giải thích ca sai hạng #11: box "chân người" do đường cắt ngang của lưới ô.
+
+**Thử thách bổ sung:**
+- Đối chứng phụ trong ảnh có người: `evidence/extra_baseline_person.csv`.
+- Chỉ số "đúng vì đúng lý do": `evidence/metrics_summary.json` → `right_reason`.
+- Chẩn đoán lớp × kích thước và 3 thí nghiệm can thiệp: `evidence/dev_*.csv`.
